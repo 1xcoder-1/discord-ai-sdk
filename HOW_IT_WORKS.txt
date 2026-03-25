@@ -1,0 +1,59 @@
+Project name:
+discord-gemini-express-ts
+
+What this project does:
+This app receives a Discord slash command.
+It sends the command text to Gemini.
+Gemini creates a short reply.
+The app sends that reply back in Discord.
+
+How the flow works:
+
+1. Discord sends an interaction request to this server.
+2. The server verifies the request signature with your Discord public key.
+3. The server reads the slash command text.
+4. The server sends that text to Gemini.
+5. Gemini returns an answer.
+6. The server sends the answer back as the interaction response.
+
+Important routes:
+
+POST /interactions
+This is used for Discord pings and slash commands.
+
+Files:
+
+src/index.ts
+Starts Express and handles Discord interaction routes.
+
+src/gemini.ts
+Talks to Gemini and gets the answer.
+
+src/discord.ts
+Verifies Discord requests and reads incoming command data.
+
+src/config.ts
+Loads values from your .env file.
+
+What you need:
+
+1. A Discord application
+2. Your Discord interaction public key
+3. A slash command such as /chat with a string option named message
+4. A Gemini API key
+5. A public URL for your local server, like ngrok
+
+How to run:
+
+1. Copy .env.example to .env
+2. Add your real keys
+3. Run npm install
+4. Run npm run dev
+5. Set your Discord Interactions Endpoint URL to /interactions on your public server
+6. Register a slash command like /chat with a required string option named message
+7. Run the slash command in Discord
+
+Important note:
+This project is made to teach the basic flow.
+It is not production ready.
+For production, add command registration automation, better validation, logging, and rate-limit handling.
